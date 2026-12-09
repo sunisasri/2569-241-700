@@ -1,174 +1,236 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>สมัครสมาชิก - ตัวอย่างฟอร์ม HTML</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมัครสมาชิก | PUNTHAI COFFEE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f5ed;
+    color: #333;
+}
+
+header {
+    background: #4B2E20;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #4B2E20;
+    margin-top: 0;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.section {
+    border: 1px solid #dce8df;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section h3 {
+    color: #4B2E20;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.gender {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.gender label {
+    font-weight: normal;
+}
+
+.gender input {
+    width: auto;
+}
+
+.agree {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.agree input {
+    width: auto;
+    margin-top: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #4B2E20;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #105332;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+    font-size: 13px;
+}
+
+#message {
+    text-align: center;
+    color: #4B2E20;
+    margin-top: 15px;
+}
+</style>
 </head>
+
 <body>
 
-  <h1>สมัครสมาชิก</h1>
-  <p>กรอกข้อมูลให้ครบถ้วน ช่องที่มี * จำเป็นต้องกรอก</p>
+<header>
+    <div class="logo">PUNTHAI COFFEE</div>
+    <p>สมัครสมาชิก เพื่อรับสิทธิพิเศษ</p>
+</header>
 
-  <!--
-    action  = ปลายทางที่จะส่งข้อมูลไป (ใช้ httpbin.org เพื่อดูว่าข้อมูลที่ส่งไปหน้าตาเป็นอย่างไร)
-    method  = GET (ข้อมูลไปกับ URL) หรือ POST (ข้อมูลไปใน body)
-    enctype = ต้องเป็น multipart/form-data เมื่อมีการอัปโหลดไฟล์
-  -->
-  <form action="https://httpbin.org/post" method="post" enctype="multipart/form-data">
+<div class="container">
 
-    <!-- ===== 1. ข้อมูลบัญชี ===== -->
-    <fieldset>
-      <legend>ข้อมูลบัญชี</legend>
-
-      <!-- label for="..." ต้องตรงกับ id ของ input คลิกที่ข้อความแล้ว cursor จะไปที่ช่อง -->
-      <p>
-        <label for="username">ชื่อผู้ใช้ *</label><br>
-        <input type="text" id="username" name="username"
-               placeholder="เช่น somchai_ku"
-               required minlength="4" maxlength="20"
-               pattern="[a-zA-Z0-9_]+"
-               title="ใช้ได้เฉพาะ a-z, 0-9 และ _ ความยาว 4-20 ตัว">
-      </p>
-
-      <p>
-        <label for="email">อีเมล *</label><br>
-        <input type="email" id="email" name="email"
-               placeholder="name@ku.th" required autocomplete="email">
-      </p>
-
-      <p>
-        <label for="password">รหัสผ่าน *</label><br>
-        <input type="password" id="password" name="password"
-               required minlength="8" autocomplete="new-password">
-      </p>
-    </fieldset>
-
-    <!-- ===== 2. ข้อมูลส่วนตัว ===== -->
-    <fieldset>
-      <legend>ข้อมูลส่วนตัว</legend>
-
-      <p>
-        <label for="fullname">ชื่อ-นามสกุล *</label><br>
-        <input type="text" id="fullname" name="fullname" required>
-      </p>
-
-      <!-- radio: เลือกได้ข้อเดียว เพราะใช้ name เดียวกัน -->
-      <p>เพศ<br>
-        <input type="radio" id="male" name="gender" value="male">
-        <label for="male">ชาย</label>
-        <input type="radio" id="female" name="gender" value="female">
-        <label for="female">หญิง</label>
-        <input type="radio" id="other" name="gender" value="other" checked>
-        <label for="other">ไม่ระบุ</label>
-      </p>
-
-      <p>
-        <label for="birthdate">วันเกิด</label><br>
-        <input type="date" id="birthdate" name="birthdate"
-               min="1950-01-01" max="2010-12-31">
-      </p>
-
-      <p>
-        <label for="phone">เบอร์โทรศัพท์</label><br>
-        <input type="tel" id="phone" name="phone"
-               placeholder="0812345678" pattern="0[0-9]{9}"
-               title="ตัวเลข 10 หลัก ขึ้นต้นด้วย 0">
-      </p>
-
-      <p>
-        <label for="year">ชั้นปี</label><br>
-        <input type="number" id="year" name="year" min="1" max="8" value="1">
-      </p>
-
-      <!-- select + optgroup: รายการแบบ dropdown จัดกลุ่มได้ -->
-      <p>
-        <label for="major">สาขาวิชา *</label><br>
-        <select id="major" name="major" required>
-          <option value="">-- เลือกสาขา --</option>
-          <optgroup label="วิทยาศาสตร์">
-            <option value="it">เทคโนโลยีสารสนเทศ</option>
-            <option value="cs">วิทยาการคอมพิวเตอร์</option>
-          </optgroup>
-          <optgroup label="ศิลปศาสตร์">
-            <option value="eng">ภาษาอังกฤษ</option>
-            <option value="thai">ภาษาไทย</option>
-          </optgroup>
-        </select>
-      </p>
-
-      <!-- datalist: พิมพ์เองได้ แต่มีตัวเลือกแนะนำ -->
-      <p>
-        <label for="province">จังหวัด</label><br>
-        <input type="text" id="province" name="province" list="provinces">
-        <datalist id="provinces">
-          <option value="นครปฐม">
-          <option value="กรุงเทพมหานคร">
-          <option value="กาญจนบุรี">
-          <option value="ราชบุรี">
-          <option value="สุพรรณบุรี">
-        </datalist>
-      </p>
-
-      <p>
-        <label for="website">เว็บไซต์ / GitHub</label><br>
-        <input type="url" id="website" name="website"
-               placeholder="https://github.com/username">
-      </p>
-    </fieldset>
-
-    <!-- ===== 3. ความสนใจและการตั้งค่า ===== -->
-    <fieldset>
-      <legend>ความสนใจและการตั้งค่า</legend>
-
-      <!-- checkbox: เลือกได้หลายข้อ ใช้ name แบบ interests[] เพื่อให้ฝั่ง server รับเป็น array -->
-      <p>หัวข้อที่สนใจ<br>
-        <input type="checkbox" id="web" name="interests[]" value="web">
-        <label for="web">Web Development</label><br>
-        <input type="checkbox" id="network" name="interests[]" value="network">
-        <label for="network">Network</label><br>
-        <input type="checkbox" id="security" name="interests[]" value="security">
-        <label for="security">Cyber Security</label><br>
-        <input type="checkbox" id="data" name="interests[]" value="data">
-        <label for="data">Data / AI</label>
-      </p>
-
-      <p>
-        <label for="skill">ระดับทักษะการเขียนโปรแกรม (1-10)</label><br>
-        <input type="range" id="skill" name="skill" min="1" max="10" value="5">
-      </p>
-
-      <p>
-        <label for="color">สีธีมที่ชอบ</label><br>
-        <input type="color" id="color" name="color" value="#006664">
-      </p>
-
-      <p>
-        <label for="avatar">รูปโปรไฟล์ (JPG/PNG)</label><br>
-        <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg">
-      </p>
-
-      <p>
-        <label for="bio">แนะนำตัวสั้น ๆ</label><br>
-        <textarea id="bio" name="bio" rows="4" cols="40" maxlength="300"
-                  placeholder="ไม่เกิน 300 ตัวอักษร"></textarea>
-      </p>
-    </fieldset>
-
-    <!-- hidden: ข้อมูลที่ผู้ใช้มองไม่เห็นแต่ถูกส่งไปด้วย -->
-    <input type="hidden" name="source" value="html-class">
-
-    <p>
-      <input type="checkbox" id="accept" name="accept" value="yes" required>
-      <label for="accept">ยอมรับ<a href="#" target="_blank">เงื่อนไขการใช้งาน</a> *</label>
+    <h2>สมัครสมาชิก</h2>
+    <p class="description">
+        กรอกข้อมูลให้ครบถ้วน ช่องที่มีเครื่องหมาย * จำเป็นต้องกรอก
     </p>
 
-    <p>
-      <button type="submit">สมัครสมาชิก</button>
-      <button type="reset">ล้างข้อมูล</button>
-    </p>
+    <form id="registerForm">
 
-  </form>
+        <div class="section">
+            <h3>ข้อมูลบัญชี</h3>
+
+            <label>ชื่อผู้ใช้ *</label>
+            <input type="text" placeholder="เช่น somchai_ku" required>
+
+            <label>อีเมล *</label>
+            <input type="email" placeholder="name@example.com" required>
+
+            <label>รหัสผ่าน *</label>
+            <input type="password" minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" required>
+        </div>
+
+        <div class="section">
+            <h3>ข้อมูลส่วนตัว</h3>
+
+            <label>ชื่อ-นามสกุล *</label>
+            <input type="text" placeholder="กรอกชื่อและนามสกุล" required>
+
+            <label>เพศ</label>
+            <div class="gender">
+                <label><input type="radio" name="gender" value="ชาย"> ชาย</label>
+                <label><input type="radio" name="gender" value="หญิง"> หญิง</label>
+                <label><input type="radio" name="gender" value="ไม่ระบุ"> ไม่ระบุ</label>
+            </div>
+
+            <label>วันเกิด</label>
+            <input type="date">
+
+            <label>เบอร์โทรศัพท์ *</label>
+            <input type="tel" placeholder="0812345678" pattern="[0-9]{10}" required>
+
+            <label>ชั้นปี</label>
+            <select>
+                <option value="">-- เลือกชั้นปี --</option>
+                <option>ปี 1</option>
+                <option>ปี 2</option>
+                <option>ปี 3</option>
+                <option>ปี 4</option>
+            </select>
+
+            <label>สาขาวิชา</label>
+            <select>
+                <option value="">-- เลือกสาขาวิชา --</option>
+                <option>เทคโนโลยีสารสนเทศ</option>
+                <option>วิทยาการคอมพิวเตอร์</option>
+                <option>คณิตศาสตร์</option>
+                <option>อื่น ๆ</option>
+            </select>
+        </div>
+
+        <div class="section">
+            <h3>ยืนยันการสมัคร</h3>
+            <label class="agree">
+                <input type="checkbox" required>
+                <span>ฉันยอมรับเงื่อนไขและข้อตกลงการสมัครสมาชิก</span>
+            </label>
+        </div>
+
+        <button type="submit">สมัครสมาชิก</button>
+        <p id="message"></p>
+
+    </form>
+</div>
+
+<footer>
+    ตัวอย่างเว็บไซต์สำหรับการศึกษา
+</footer>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("message").textContent =
+        "สมัครสมาชิกเรียบร้อยแล้ว (ตัวอย่าง)";
+});
+</script>
 
 </body>
 </html>
